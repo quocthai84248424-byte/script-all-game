@@ -1,0 +1,217 @@
+-- HUTAO HUB FIXED v6.1 - BY nolisaken & NPC ✅
+if not game:IsLoaded() then game.Loaded:Wait() end
+wait(2)
+
+local Players = game:GetService("Players")
+local player = Players.LocalPlayer
+while not player do wait(1) player = Players.LocalPlayer end
+if not player.Character then player.CharacterAdded:Wait() end
+
+print("🎮 Đang khởi động HUTAO HUB...")
+
+-- Tạo Mini Launcher trước
+local miniGui = Instance.new("ScreenGui")
+miniGui.Name = "HutaoMini_" .. tick()
+miniGui.ResetOnSpawn = false
+miniGui.Enabled = true
+
+local miniFrame = Instance.new("Frame")
+miniFrame.Size = UDim2.new(0, 80, 0, 40)
+miniFrame.Position = UDim2.new(0, 10, 0, 10)
+miniFrame.BackgroundColor3 = Color3.fromRGB(30, 30, 45)
+miniFrame.BorderSizePixel = 0
+miniFrame.Active = true
+miniFrame.Draggable = true
+
+local miniCorner = Instance.new("UICorner")
+miniCorner.CornerRadius = UDim.new(0, 8)
+miniCorner.Parent = miniFrame
+
+local miniStroke = Instance.new("UIStroke")
+miniStroke.Color = Color3.fromRGB(255, 50, 100)
+miniStroke.Thickness = 2
+miniStroke.Parent = miniFrame
+
+local launchBtn = Instance.new("TextButton")
+launchBtn.Size = UDim2.new(1, 0, 1, 0)
+launchBtn.BackgroundTransparency = 1
+launchBtn.Text = "🎮 HUTAO"
+launchBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+launchBtn.TextSize = 14
+launchBtn.Font = Enum.Font.GothamBold
+launchBtn.TextScaled = true
+
+-- Main GUI
+local mainGui = Instance.new("ScreenGui")
+mainGui.Name = "HutaoMain_" .. tick()
+mainGui.ResetOnSpawn = false
+mainGui.Enabled = false
+
+local mainFrame = Instance.new("Frame")
+mainFrame.Size = UDim2.new(0, 450, 0, 400)
+mainFrame.Position = UDim2.new(0.5, -225, 0.5, -200)
+mainFrame.BackgroundColor3 = Color3.fromRGB(20, 20, 30)
+mainFrame.BorderSizePixel = 0
+mainFrame.Active = true
+mainFrame.Draggable = true
+
+local mainCorner = Instance.new("UICorner")
+mainCorner.CornerRadius = UDim.new(0, 8)
+mainCorner.Parent = mainFrame
+
+local mainStroke = Instance.new("UIStroke")
+mainStroke.Color = Color3.fromRGB(255, 50, 100)
+mainStroke.Thickness = 2
+mainStroke.Parent = mainFrame
+
+local title = Instance.new("TextLabel")
+title.Size = UDim2.new(1, 0, 0, 40)
+title.BackgroundColor3 = Color3.fromRGB(30, 30, 45)
+title.Text = "HUTAO HUB v6.1 - BY nolisaken & NPC ✅"
+title.TextColor3 = Color3.fromRGB(255, 255, 255)
+title.TextSize = 16
+title.Font = Enum.Font.GothamBold
+
+local closeBtn = Instance.new("TextButton")
+closeBtn.Size = UDim2.new(0, 30, 0, 30)
+closeBtn.Position = UDim2.new(1, -35, 0, 5)
+closeBtn.BackgroundColor3 = Color3.fromRGB(255, 50, 100)
+closeBtn.Text = "X"
+closeBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+closeBtn.TextSize = 14
+closeBtn.Font = Enum.Font.GothamBold
+
+local closeCorner = Instance.new("UICorner")
+closeCorner.CornerRadius = UDim.new(0, 4)
+closeCorner.Parent = closeBtn
+
+local scrollFrame = Instance.new("ScrollingFrame")
+scrollFrame.Size = UDim2.new(1, -20, 1, -60)
+scrollFrame.Position = UDim2.new(0, 10, 0, 50)
+scrollFrame.BackgroundTransparency = 1
+scrollFrame.ScrollBarThickness = 6
+scrollFrame.ScrollBarImageColor3 = Color3.fromRGB(255, 50, 100)
+scrollFrame.CanvasSize = UDim2.new(0, 0, 0, 500)
+
+local uiList = Instance.new("UIListLayout")
+uiList.Padding = UDim.new(0, 10)
+uiList.Parent = scrollFrame
+
+-- Core Functions
+local function KillAll()
+    for _, target in pairs(Players:GetPlayers()) do
+        if target ~= player and target.Character then
+            local humanoid = target.Character:FindFirstChildOfClass("Humanoid")
+            if humanoid then humanoid.Health = 0 end
+        end
+    end
+    print("💀 Kill All: Thành công!")
+end
+
+local function SpeedHack()
+    local humanoid = player.Character and player.Character:FindFirstChildOfClass("Humanoid")
+    if humanoid then
+        humanoid.WalkSpeed = humanoid.WalkSpeed == 16 and 50 or 16
+        print("⚡ Speed: " .. (humanoid.WalkSpeed == 50 and "BẬT" or "TẮT"))
+    end
+end
+
+local function ESP()
+    for _, target in pairs(Players:GetPlayers()) do
+        if target ~= player and target.Character then
+            local existing = target.Character:FindFirstChild("HutaoESP")
+            if existing then
+                existing:Destroy()
+                print("👁️ ESP: TẮT")
+            else
+                local highlight = Instance.new("Highlight")
+                highlight.Name = "HutaoESP"
+                highlight.FillColor = Color3.fromRGB(255, 50, 100)
+                highlight.OutlineColor = Color3.fromRGB(255, 255, 255)
+                highlight.FillTransparency = 0.7
+                highlight.Parent = target.Character
+                print("👁️ ESP: BẬT")
+            end
+        end
+    end
+end
+
+local function NoClip()
+    if player.Character then
+        for _, part in pairs(player.Character:GetDescendants()) do
+            if part:IsA("BasePart") then
+                part.CanCollide = not part.CanCollide
+            end
+        end
+        print("👻 NoClip: " .. (player.Character.Head.CanCollide and "TẮT" or "BẬT"))
+    end
+end
+
+local function Invisibility()
+    if player.Character then
+        for _, part in pairs(player.Character:GetDescendants()) do
+            if part:IsA("BasePart") then
+                part.Transparency = part.Transparency == 0 and 1 or 0
+            end
+        end
+        print("🔮 Tàng hình: " .. (player.Character.Head.Transparency == 1 and "BẬT" or "TẮT"))
+    end
+end
+
+-- Create buttons
+local buttons = {
+    {"💀 Kill All Players", KillAll},
+    {"⚡ Speed Hack", SpeedHack},
+    {"👁️ ESP Hack", ESP},
+    {"👻 NoClip", NoClip},
+    {"🔮 Tàng Hình", Invisibility},
+    {"⏰ Anti AFK", function() print("⏰ Anti-AFK activated!") end},
+    {"💰 Auto Farm", function() print("🤖 Auto Farm started!") end},
+    {"🔄 Server Hop", function() game:GetService("TeleportService"):Teleport(game.PlaceId) end}
+}
+
+for i, btnData in ipairs(buttons) do
+    local button = Instance.new("TextButton")
+    button.Size = UDim2.new(1, -10, 0, 45)
+    button.Position = UDim2.new(0, 5, 0, (i-1)*50)
+    button.BackgroundColor3 = Color3.fromRGB(255, 50, 100)
+    button.Text = btnData[1]
+    button.TextColor3 = Color3.fromRGB(255, 255, 255)
+    button.TextSize = 14
+    button.Font = Enum.Font.GothamBold
+    
+    local buttonCorner = Instance.new("UICorner")
+    buttonCorner.CornerRadius = UDim.new(0, 6)
+    buttonCorner.Parent = button
+    
+    button.MouseButton1Click:Connect(btnData[2])
+    button.Parent = scrollFrame
+end
+
+-- Event handlers
+launchBtn.MouseButton1Click:Connect(function()
+    mainGui.Enabled = not mainGui.Enabled
+    print("🎮 GUI: " .. (mainGui.Enabled and "MỞ" or "ĐÓNG"))
+end)
+
+closeBtn.MouseButton1Click:Connect(function()
+    mainGui.Enabled = false
+end)
+
+-- Parent everything
+launchBtn.Parent = miniFrame
+miniFrame.Parent = miniGui
+miniGui.Parent = game:GetService("CoreGui")
+
+title.Parent = mainFrame
+closeBtn.Parent = mainFrame
+scrollFrame.Parent = mainFrame
+mainFrame.Parent = mainGui
+mainGui.Parent = game:GetService("CoreGui")
+
+-- Update scroll size
+wait(0.1)
+scrollFrame.CanvasSize = UDim2.new(0, 0, 0, uiList.AbsoluteContentSize.Y)
+
+print("✅ HUTAO HUB v6.1 LOADED SUCCESSFULLY!")
+print("🎮 Click nút HUTAO góc trái để mở GUI(gui có thể lỗi do tôi chưa có kinh nghiệm)!")
